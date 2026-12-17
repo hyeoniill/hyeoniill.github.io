@@ -153,6 +153,17 @@
     .project code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; color: var(--primary); background: var(--paper-elevated); padding: 0.1rem 0.35rem; border-radius: var(--radius); }
     .diagram { margin: 0.4rem 0 1rem; padding: 0.8rem; border: 1px solid var(--border); background: #fff; border-radius: var(--radius); overflow-x: auto; }
     .diagram svg { display: block; width: 100%; min-width: 520px; height: auto; }
+    .project__key { margin: 0.8rem 0 0; font-family: var(--font-sans); font-size: 0.88rem; color: var(--primary); line-height: 1.55; }
+    .project__key span { display: inline-block; margin-right: 0.5rem; padding: 0.05rem 0.4rem; border: 1px solid var(--primary); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; }
+    .project__more { margin-top: 1.1rem; border-top: 1px dashed var(--border); }
+    .project__more > summary { cursor: pointer; padding: 0.7rem 0 0.2rem; font-family: var(--font-sans); font-size: 0.83rem; font-weight: 600; color: var(--text-muted); list-style: none; }
+    .project__more > summary::-webkit-details-marker { display: none; }
+    .project__more > summary::after { content: " ▾"; }
+    .project__more[open] > summary::after { content: " ▴"; }
+    .project__more > summary:hover { color: var(--primary); }
+    .hero__links { margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem; font-family: var(--font-sans); font-size: 0.85rem; }
+    .hero__links a { padding: 0.4rem 0.9rem; border: 1px solid var(--primary); color: var(--primary); text-decoration: none; border-radius: var(--radius); }
+    .hero__links a:hover { background: var(--primary); color: #fff; }
     .stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.3rem; }
     .stack span { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.02em; padding: 0.28rem 0.5rem; border: 1px solid var(--border); color: var(--text-muted); border-radius: var(--radius); }
     .project__link { display: inline-block; margin-top: 1.1rem; font-family: var(--font-sans); font-size: 0.83rem; }
@@ -214,6 +225,7 @@
       <p class="hero__lead">
         기능이 동작하는 데서 멈추지 않고, 운영에서 문제가 될 지점을 찾아 고치는 개발자입니다.
       </p>
+      <p class="hero__links"><a href="https://github.com/hyeoniill" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#featured">대표 프로젝트 보기</a></p>
       <ul class="facts">
         <li><span class="k">학력</span><span class="v">충남대학교 공과대학 컴퓨터융합학부 (2020.03 – 2026.02 졸업)</span></li>
         <li><span class="k">관심 분야</span><span class="v">서버 개발 · 데이터베이스 설계 · API 구현</span></li>
@@ -235,8 +247,14 @@
           사용자 주변 매장과 보유 카드의 혜택을 연결해 "지금 여기서 어떤 카드를 쓰면 좋은지" 추천하는 서비스입니다.
           백엔드 팀원 중 가장 많은 커밋을 담당했고, <strong>매장 조회 API · 지도 검색 · 북마크 · 배포 파이프라인</strong>을 맡았습니다.
         </p>
-
-        <h4>담당 역할</h4>
+        <p class="project__key"><span>핵심</span>매장 조회 Redis GEO 전환 · 4만 건 응답 제한 · N+1 쿼리 제거 · 배포 파이프라인 분리</p>
+        <div class="stack">
+          <span>Java 17</span><span>Spring MVC</span><span>Spring Security</span><span>MyBatis</span><span>MySQL</span><span>Redis GEO</span><span>Docker</span><span>GitHub Actions</span><span>AWS EC2</span>
+        </div>
+        <a class="project__link" href="https://github.com/kb-pjt-22-1" target="_blank" rel="noopener noreferrer">GitHub 저장소 보기 →</a>
+        <details class="project__more">
+          <summary>상세 보기</summary>
+<h4>담당 역할</h4>
         <ul>
           <li>위치 기반 주변 매장 조회 API와 지도 화면 연동, 매장 북마크(저장) CRUD 구현</li>
           <li>매장 조회 API를 <strong>Redis GEO 인덱스</strong> 기반 위치 검색으로 전환</li>
@@ -266,7 +284,7 @@
               .m{font:11px ui-monospace,Menlo,monospace;fill:#24344a}
               .ln{stroke:#24344a;stroke-width:1.3;fill:none}
               .dash{stroke-dasharray:4 3}
-              .n{font:700 11px 'Noto Sans KR',sans-serif;fill:#7a2e22}
+              .n{font:700 11px 'Noto Sans KR',sans-serif;fill:#7a2e22;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
             </style>
             <!-- app repos -->
             <rect class="bx" x="10" y="60" width="150" height="44" rx="2"/><text class="t" x="85" y="87" text-anchor="middle">its-me-backend</text>
@@ -291,7 +309,7 @@
             <path class="ln" d="M160,100 C210,110 215,150 258,155" marker-end="url(#ah)"/>
             <path class="ln" d="M160,162 L258,162" marker-end="url(#ah)"/><text class="n" x="168" y="133">② dispatch</text>
             <path class="ln" d="M420,162 L508,162" marker-end="url(#ah)"/><text class="n" x="428" y="153">③ SSH 배포</text>
-            <path class="ln dash" d="M420,35 L508,35" marker-end="url(#ah)"/><text class="s" x="440" y="28">pull</text>
+            <path class="ln dash" d="M420,35 L508,35" marker-end="url(#ah)"/><text class="s n" x="440" y="28">pull</text>
           </svg>
         </figure>
         <ul>
@@ -299,11 +317,7 @@
           <li>infra 저장소가 EC2에서 해당 서비스 컨테이너만 교체 — nginx·MySQL·Redis 배포는 별도 워크플로로 분리</li>
           <li>JaCoCo + SonarQube로 테스트 커버리지와 코드 품질 관리</li>
         </ul>
-
-        <div class="stack">
-          <span>Java 17</span><span>Spring MVC</span><span>Spring Security</span><span>MyBatis</span><span>MySQL</span><span>Redis GEO</span><span>Docker</span><span>GitHub Actions</span><span>AWS EC2</span>
-        </div>
-        <a class="project__link" href="https://github.com/kb-pjt-22-1" target="_blank" rel="noopener noreferrer">GitHub 저장소 보기 →</a>
+        </details>
       </article>
 
       <article class="project project--featured">
@@ -316,8 +330,12 @@
           Gateway·Eureka·Auth 등 서비스별로 저장소를 나눠 MSA 방식으로 개발했고, 운영은 단일 서버에 배포했습니다.
           저는 <strong>인증과 회원 도메인</strong>을 담당했습니다.
         </p>
-
-        <h4>담당 역할</h4>
+        <p class="project__key"><span>핵심</span>JWT 인증 서버 · Payco OAuth 로그인 · 회원 생명주기 · 테스트 커버리지 80% 이상</p>
+        <div class="stack"><span>Java 21</span><span>Spring Boot</span><span>Spring Cloud Gateway</span><span>Eureka</span><span>JPA</span><span>QueryDSL</span><span>MySQL</span><span>Redis</span><span>Elasticsearch</span></div>
+        <a class="project__link" href="https://github.com/nhnacademy-be11-Byeol23" target="_blank" rel="noopener noreferrer">GitHub 저장소 보기 →</a>
+        <details class="project__more">
+          <summary>상세 보기</summary>
+<h4>담당 역할</h4>
         <ul>
           <li>JWT 기반 인증 시스템 구현 (별도 Auth 서버)</li>
           <li>일반 로그인과 Payco OAuth 소셜 로그인</li>
@@ -328,9 +346,7 @@
         <ul>
           <li>GitHub Actions CI와 SonarQube 연동, 테스트 커버리지 80% 이상 유지</li>
         </ul>
-
-        <div class="stack"><span>Java 21</span><span>Spring Boot</span><span>Spring Cloud Gateway</span><span>Eureka</span><span>JPA</span><span>QueryDSL</span><span>MySQL</span><span>Redis</span><span>Elasticsearch</span></div>
-        <a class="project__link" href="https://github.com/nhnacademy-be11-Byeol23" target="_blank" rel="noopener noreferrer">GitHub 저장소 보기 →</a>
+        </details>
       </article>
     </section>
 
@@ -347,8 +363,16 @@
           단일 서명 지갑의 키 탈취·내부자 부정 사용 위험을 줄이기 위해, 거래 금액과 서명자 직급에 따라 승인 조건이 달라지는
           <strong>정책 기반 다중서명(M-of-N) 지갑</strong>을 스마트 컨트랙트로 구현하고 Sepolia 테스트넷에 배포했습니다.
         </p>
-
-        <h4>시스템 아키텍처 — Solidity 스마트 컨트랙트 4종</h4>
+        <p class="project__key"><span>핵심</span>금액·직급별 승인 정책을 스마트 컨트랙트 4종으로 구현 · Sepolia 테스트넷 배포</p>
+        <div class="stack">
+          <span>Solidity</span><span>OpenZeppelin</span><span>Ethers.js</span><span>Vue 3</span><span>Sepolia Testnet</span>
+        </div>
+        <span class="award">2025 CNU 창의작품경진대회 출품</span>
+        <br />
+        <a class="project__link" href="https://github.com/hyeoniill/e-wallet" target="_blank" rel="noopener noreferrer">GitHub 저장소 보기 →</a>
+        <details class="project__more">
+          <summary>상세 보기</summary>
+<h4>시스템 아키텍처 — Solidity 스마트 컨트랙트 4종</h4>
         <ul class="contracts">
           <li><code>MultiSigWallet.sol</code> — 거래 제안·서명 수집·임계값 검증. 임계값 도달 시 정책 검증을 거쳐 실행하며, 소유자·임계값·직급·규칙 변경도 다중서명으로 승인합니다.</li>
           <li><code>PolicyVerificationContract.sol</code> — 활성화된 모든 규칙을 순회해, 송금 금액이 기준 이상이면 필요 직급 이상 서명자 수를 충족하는지 검증합니다.</li>
@@ -362,13 +386,7 @@
           <li>직급·규칙 변경이 컨트랙트 재배포 없이 즉시 반영되는 구조</li>
           <li>Vue + Ethers.js 기반 지갑 웹 앱(HD 지갑 생성·복구, 송금, 다중서명 관리) 구현</li>
         </ul>
-
-        <div class="stack">
-          <span>Solidity</span><span>OpenZeppelin</span><span>Ethers.js</span><span>Vue 3</span><span>Sepolia Testnet</span>
-        </div>
-        <span class="award">2025 CNU 창의작품경진대회 출품</span>
-        <br />
-        <a class="project__link" href="https://github.com/hyeoniill/e-wallet" target="_blank" rel="noopener noreferrer">GitHub 저장소 보기 →</a>
+        </details>
       </article>
 
       <article class="project">
@@ -380,15 +398,18 @@
           보호가 끝나 자립을 준비하는 청년이 자신의 상황을 진단하고, 자립 정착금 배분 계획을 세우고, 지출을 기록하도록 돕는 모바일 웹 앱입니다.
           <strong>UX/UI 설계와 프론트엔드</strong>를 맡았습니다.
         </p>
-
-        <h4>담당 역할</h4>
+        <p class="project__key"><span>핵심</span>Figma로 20개 이상 모바일 화면 설계 · Vue 3 + TypeScript 프론트엔드</p>
+        <div class="stack"><span>Vue 3</span><span>TypeScript</span><span>Tailwind CSS</span><span>Figma</span></div>
+        <a class="project__link" href="https://github.com/kb-say-young" target="_blank" rel="noopener noreferrer">GitHub 저장소 보기 →</a>
+        <details class="project__more">
+          <summary>상세 보기</summary>
+<h4>담당 역할</h4>
         <ul>
           <li>Figma로 진단 → 계획 → 실행 3개 흐름, 20개 이상의 모바일 화면 설계</li>
           <li>Vue 3 + TypeScript 기능 단위(feature-based) 구조로 프론트엔드 구현, 디자인 시스템 문서(DESIGN.md)와 토큰 정리</li>
           <li>취약계층 사용자를 고려해 쉬운 한국어, 48px 터치 영역, 동작 줄이기 설정 대응 등 접근성 우선 설계</li>
         </ul>
-        <div class="stack"><span>Vue 3</span><span>TypeScript</span><span>Tailwind CSS</span><span>Figma</span></div>
-        <a class="project__link" href="https://github.com/kb-say-young" target="_blank" rel="noopener noreferrer">GitHub 저장소 보기 →</a>
+        </details>
       </article>
 
       <h4 style="font-family:var(--font-sans);font-size:0.74rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);margin:2rem 0 0;">프로젝트 교과목</h4>
@@ -482,5 +503,6 @@
   </main>
 
   <footer>© 2026 박종현 · 충남대학교 컴퓨터융합학부</footer>
+<script>window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true;});});</script>
 </body>
 </html>

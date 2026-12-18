@@ -249,7 +249,7 @@
           사용자 주변 매장과 보유 카드의 혜택을 연결해 "지금 여기서 어떤 카드를 쓰면 좋은지" 추천하는 서비스입니다.
           백엔드 팀원 중 가장 많은 커밋을 담당했고, <strong>매장 조회 API · 지도 검색 · 북마크 · 배포 파이프라인</strong>을 맡았습니다.
         </p>
-        <p class="project__key"><span>핵심</span>매장 조회 Redis GEO 전환 · 4만 건 응답 제한 · N+1 쿼리 제거 · 배포 파이프라인 분리</p>
+        <p class="project__key"><span>핵심</span>매장 조회 Redis GEO 전환 · 전 줌 레벨 지도 검색, 응답 500건 상한 · N+1 쿼리 제거 · 배포 파이프라인 분리</p>
         <div class="stack">
           <span>Java 17</span><span>Spring MVC</span><span>Spring Security</span><span>MyBatis</span><span>MySQL</span><span>Redis GEO</span><span>Docker</span><span>GitHub Actions</span><span>AWS EC2</span>
         </div>
@@ -266,7 +266,9 @@
 
         <h4>문제 해결</h4>
         <ul>
-          <li>매장 목록 API가 LIMIT 없이 4만 건 이상을 한 번에 반환하던 문제 → 조회 범위 제한, 지도 bounds 검색에도 LIMIT 적용</li>
+          <li>매장 목록 API가 LIMIT 없이 4만 건 이상을 한 번에 반환하던 문제 → 조회 범위 제한</li>
+          <li>지도를 축소하면 매장 검색이 멈추던 문제 → 화면 내 조회 쿼리에 중심좌표 기준 거리순 정렬과 <strong>500건 상한</strong> 적용, 중복된 거리 계산식은 공용 SQL로 추출, 프론트의 줌 컷오프 제거와 "재검색" 버튼 조회로 전환. 모든 줌 레벨에서 검색이 동작하고 응답 크기가 제한되며 불필요한 API 호출이 줄었습니다. (서버 격자 집계·타일 분할 방식과 비교해 기존 Haversine 정렬과 마커 클러스터링을 재사용하는 최소 변경안을 선택)</li>
+          <li>혜택 매장이 포함된 클러스터 배지를 강조하려고 AI가 제안한 <code>setContent()</code> 교체 방식이 클릭 리스너를 지워 바텀시트가 갱신되지 않는 문제 → 카카오맵 clusterer.js 소스에서 원인을 확인하고, <code>getContent()</code>로 기존 노드를 가져와 스타일만 덧입히도록 수정</li>
           <li>카드 등록 시 상품 코드마다 card_id를 반복 조회하던 N+1 쿼리 제거</li>
           <li>결제 단건 조회 API의 사용자 소유권 검증 누락 수정</li>
           <li>외부 카드 Mock 서버 호출에 타임아웃이 없던 문제, Redis GEO 결과 null 처리 누락(NPE) 수정</li>
